@@ -39,3 +39,9 @@ All 38 sections include a concrete story, numbered reasoning steps, a plain-lang
 - Formal names and mechanisms appear in the default guided lessons. Core practice and supplementary background are distinguished; the XOR threshold discrepancy and incomplete backprop exercise assumptions are explained.
 - Existing module IDs, section indexes, note keys, and review storage remain unchanged. No raw course files or personal grades are published.
 - Source-to-lesson coverage ledger: `week11-coverage.md`.
+
+## Practice drill companion
+
+- `practice-review-2026/cheat-sheet.html` condenses all six Q19–50 worked HTML guides into 14 visible numerical examples and reusable steps. Topic filters, question search, and print/PDF use the current selection. The page has no external dependencies or saved-data changes.
+- Added the supplied Q38–43 Naive Bayes guide at `practice-review-2026/naive-bayes.html`; all practice guides link to it and the cheat sheet.
+- Guide-to-recipe coverage and precision boundaries: `practice-review-2026/DRILL-COVERAGE.md`.
