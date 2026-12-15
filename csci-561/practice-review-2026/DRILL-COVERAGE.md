@@ -1,6 +1,6 @@
 # Drill cheat sheet coverage
 
-The user requested a compact tab for drilling every problem type, then specified that worked examples should lead the explanations. All examples, numbers, definitions, and precision conventions below were checked against the **complete six supplied HTML guides** in `/Users/anthonymartinez/Desktop/Fall2026/output/html`. The sheet is a condensation of those guides; this release does not claim a new audit of their original exam PDFs or supplementary image.
+The user requested a compact tab for drilling every problem type, then specified that worked examples should lead the explanations. All examples, numbers, definitions, and precision conventions below were checked against the **complete six supplied HTML guides** in `/Users/anthonymartinez/Desktop/Fall2026/output/html`. Bayesian probability (Q26–29) and Probability Theory (Q30–32) have separate filters and worked examples. Q32 uses Bayes’ rule within Probability Theory. The sheet is a condensation of those guides; this release does not claim a new audit of their original exam PDFs or supplementary image.
 
 ## Source inventory
 
@@ -22,9 +22,10 @@ Every destination is in `cheat-sheet.html`. Its formal name, worked numerical st
 | Neural `#backprop`, `#weights`, Q19–24 | Sigmoid backpropagation | Error × sigmoid derivative × rate, then input × shared correction; use original prediction for simultaneous updates and include bias | `#weight-update` | Yes |
 | Neural `#forward`, Q25 | Forward propagation | Updated weights × inputs, sum, then sigmoid; explicitly retain both documented precision conventions | `#forward-pass` | Yes |
 | Bayesian `#joint`, Q26–27 | Joint probability and marginalization | Multiply factors within a hidden-X case, then sum exhaustive branches; include prior | `#joint-probability` | Yes |
-| Bayesian `#posterior`, Q28–29; probability `#q32` | Bayes' rule / posterior | Prior × likelihood for each cause, requested score divided by total evidence; keep conditional direction correct | `#posterior` | Yes |
+| Bayesian `#posterior`, Q28–29 | Disease-test posterior | Reuse disease-and-positive and disease-absent-and-positive joints; divide by all positive tests | `#posterior` | Yes |
 | Probability `#q30` | Complement of all-different | For independent uniform types, multiply decreasing unused-type numerators over fixed denominator; subtract from one | `#matching-pair` | Yes |
 | Probability `#q31` | Threshold search | Extend the all-different product one draw at a time; prove previous integer fails and next passes | `#matching-threshold` | Yes |
+| Probability `#q32` | Opponent inference using Bayes' rule | Prior × attack likelihood for each opponent; divide the requested contribution by all attack cases; this belongs to Probability Theory | `#opponent-inference` | Yes |
 | Temporal `#q33`, `#q34`, `#q35` | HMM edges, valid paths, joint path score | Nonzero transition entries are edges; initial, transition, and emission factors must all be nonzero; T emissions, T−1 transitions | `#hmm-paths` | Yes |
 | Temporal `#q35`, `#q36`, `#q37` | Forward, Viterbi, State Explanation | Sum all valid paths for evidence; maximize and return path for explanation; initialize with start × emission, save predecessors; distinguish estimation/prediction/smoothing/learning | `#forward-viterbi` | Yes |
 | Naive Bayes `#setup`, `#q38`, `#q40` | Priors and conditional frequency estimates | Prior denominator is all rows; conditional denominator is given-class rows; full seven-row table is visible | `#count-estimates` | Yes |
@@ -40,8 +41,8 @@ Every destination is in `cheat-sheet.html`. Its formal name, worked numerical st
 
 - Passed local link/anchor checks, unique IDs, complete Q19–50 mappings, navigation checks, inline JavaScript syntax, and an exact comparison preserving the supplied Naive Bayes content apart from navigation/download links.
 - Independently recalculated the numerical examples with exact fractions where possible, enumerated all 27 HMM paths, and calculated entropy/remainders from the supplied class counts. All checks passed.
-- Passed isolated DOM tests for all six topic filters, every Q19–50 search, multiword search, empty state, reset, and the print handler. The cheat-sheet weather table matches all seven supplied rows; all eight Naive Bayes counter combinations return correct counts.
-- Inspected isolated static renders at 1440px and 390px, the new Naive Bayes route, and all four A4 print pages. Corrected a print pagination problem. The renderer explicitly resolves the width media rule; it does not execute browser JavaScript. Native browser testing was unavailable because the browser access host and native Computer Use permissions were unavailable.
+- Passed regression checks for the corrected grouping: the Bayesian filter contains only Q26–29; the Probability Theory filter contains Q30–32, including the standalone Q32 opponent example. All 15 recipes, every question search, and the print handler passed. The cheat-sheet weather table matches all seven supplied rows; all eight Naive Bayes counter combinations return correct counts.
+- Inspected isolated static renders at 1440px and 390px, the new Naive Bayes route, and all five A4 print pages. Corrected a print pagination problem. The renderer explicitly resolves the width media rule; it does not execute browser JavaScript. Native browser testing was unavailable because the browser access host and native Computer Use permissions were unavailable.
 - Release validation: publish only intended files, wait for successful GitHub Pages deployment, compare live changed HTML with local bytes, and render the exact public cheat-sheet route. Record the deployment result after publishing.
 
 The existing lecture modules, IDs, assets, and localStorage are unchanged.

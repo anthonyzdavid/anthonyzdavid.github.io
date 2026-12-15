@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="An example-first CSCI 561 drill cheat sheet: worked steps for backpropagation, Bayes, matching probabilities, HMMs, Naive Bayes, and decision trees, Q19–50.">
+  <meta name="description" content="An example-first CSCI 561 drill cheat sheet: worked steps for backpropagation, Bayesian probability, probability theory, HMMs, Naive Bayes, and decision trees, Q19–50.">
   <meta name="theme-color" content="#173d38">
   <title>CSCI 561 · Drill Cheat Sheet · Q19–50</title>
   <style>
@@ -21,16 +21,16 @@
 <a class="skip" href="#main">Skip to cheat sheet</a>
 <div class="shell">
   <header class="masthead"><a class="brand" href="../../">AM / Learning Library</a><span class="term">CSCI 561 · PRACTICE Q19–50</span></header>
-  <nav class="course-switch" aria-label="Study guides"><a href="../">CSCI 561 · All lessons</a><a href="./cheat-sheet.html" aria-current="page">Drill cheat sheet</a><a href="./index.html">Q19–25 · Neural networks</a><a href="./bayes.html">Q26–32 · Bayesian probability</a><a href="./probability.html">Q30–32 · Probability theory</a><a href="./temporal.html">Q33–37 · Temporal modeling</a><a href="./naive-bayes.html">Q38–43 · Naive Bayes</a><a href="./decision-trees.html">Q44–50 · Decision trees</a></nav>
+  <nav class="course-switch" aria-label="Study guides"><a href="../">CSCI 561 · All lessons</a><a href="./cheat-sheet.html" aria-current="page">Drill cheat sheet</a><a href="./index.html">Q19–25 · Neural networks</a><a href="./bayes.html">Q26–29 · Bayesian probability</a><a href="./probability.html">Q30–32 · Probability theory</a><a href="./temporal.html">Q33–37 · Temporal modeling</a><a href="./naive-bayes.html">Q38–43 · Naive Bayes</a><a href="./decision-trees.html">Q44–50 · Decision trees</a></nav>
   <main id="main">
     <header class="hero">
-      <div><p class="eyebrow">The drill companion · 14 worked recipes</p><h1>See the steps.<br> <em>Try the next one.</em></h1><p class="intro">A compact example for every problem type in your guides. Follow the numbers once, then reuse the same steps with new values.</p><p class="print-scope" id="print-scope">All topics · 14 worked recipes</p></div>
+      <div><p class="eyebrow">The drill companion · 15 worked recipes</p><h1>See the steps.<br> <em>Try the next one.</em></h1><p class="intro">A compact example for every problem type in your guides. Follow the numbers once, then reuse the same steps with new values.</p><p class="print-scope" id="print-scope">All topics · 15 worked recipes</p></div>
       <aside class="how" aria-label="How to use this sheet"><p><strong>1.</strong> Match the question to a card.</p><p><strong>2.</strong> Copy its calculation pattern onto scratch paper.</p><p><strong>3.</strong> Swap in your values. Check the precision rule below.</p><p>Need the full table or explanation? Each card links to its guide.</p></aside>
     </header>
     <section class="toolbar" aria-label="Find a problem type">
       <div class="tools"><label class="search"><span>Find a method</span><input id="search" type="search" placeholder="Try Q43, entropy, given, best path…" aria-label="Find a method or question"></label><button class="button secondary" id="reset" type="button">Show all</button><button class="button" id="print" type="button">Print / Save PDF</button></div>
-      <div class="filters" role="group" aria-label="Filter by topic"><button type="button" data-topic="all" aria-pressed="true">All topics</button><button type="button" data-topic="neural" aria-pressed="false">Neural networks</button><button type="button" data-topic="bayes" aria-pressed="false">Bayesian probability</button><button type="button" data-topic="matching" aria-pressed="false">Matching types</button><button type="button" data-topic="hmm" aria-pressed="false">HMMs</button><button type="button" data-topic="naive" aria-pressed="false">Naive Bayes</button><button type="button" data-topic="trees" aria-pressed="false">Decision trees</button></div>
-      <p class="status" id="status" role="status">14 of 14 worked recipes · Print uses your current filter.</p>
+      <div class="filters" role="group" aria-label="Filter by topic"><button type="button" data-topic="all" aria-pressed="true">All topics</button><button type="button" data-topic="neural" aria-pressed="false">Neural networks</button><button type="button" data-topic="bayes" aria-pressed="false">Bayesian probability · Q26–29</button><button type="button" data-topic="probability" aria-pressed="false">Probability theory · Q30–32</button><button type="button" data-topic="hmm" aria-pressed="false">HMMs</button><button type="button" data-topic="naive" aria-pressed="false">Naive Bayes</button><button type="button" data-topic="trees" aria-pressed="false">Decision trees</button></div>
+      <p class="status" id="status" role="status">15 of 15 worked recipes · Print uses your current filter.</p>
     </section>
     <p class="empty" id="empty" hidden>No matching recipes. Try a question number, a shorter phrase, or “Show all.”</p>
     <div class="recipes" id="recipes">
@@ -59,32 +59,40 @@
         <div class="answer-box"><strong>For disease absent:</strong><span class="calc">P(¬d,a) = 0.9[0.8(0.6) + 0.2(0.1)]<br>= 0.450</span></div>
         <p class="reuse"><b>Next problem:</b> fix the requested event; multiply one conditional factor per node; sum over all unobserved cases.<span class="calc">P(d,a) = P(d) Σ<sub>x</sub> P(x|d)P(a|d,x)</span></p><p class="trap"><b>Catch:</b> 1 − P(d,a) includes negative tests too. It is not P(¬d,a).</p><a class="guide" href="./bayes.html#joint">Full joint-probability example →</a>
       </article>
-      <article class="recipe" id="posterior" data-topic="bayes" data-questions="28 29 32">
-        <div class="recipe-top"><span class="topic">04 / Bayesian probability</span><span class="question">Q28–29, 32</span></div>
-        <h2>“Given”: normalize the causes</h2>
-        <p class="cue"><b>You see:</b> P(Darkrai <em>given</em> an attack). Prior probabilities are 0.7 and 0.3; attack likelihoods are 0.9 and 0.08.</p>
-        <ol class="steps"><li><b>Prior × likelihood for each cause.</b><span class="calc">Darkrai: 0.7 × 0.9 = 0.630<br>Scizor: 0.3 × 0.08 = 0.024</span></li><li><b>Add all contributions for the evidence.</b><span class="calc">P(attack) = 0.630 + 0.024 = 0.654</span></li><li><b>Requested contribution ÷ total.</b><span class="calc">P(Darkrai|attack) = 0.630/0.654<br>= 105/109 ≈ 0.963302752</span></li></ol>
-        <div class="answer-box"><strong>Same recipe for positive tests:</strong><span class="calc">Q28: 0.087/(0.087 + 0.450) → 0.162<br>Q29: 0.070/(0.070 + 0.450) → 0.134</span>These two final values are truncated to 3 decimal places.</div>
-        <p class="reuse"><b>Next problem:</b> score every mutually exclusive, exhaustive cause; divide the requested score by their sum.<span class="calc">P(C|E) = P(C)P(E|C) / Σ<sub>c</sub> P(c)P(E|c)</span></p><p class="trap"><b>Catch:</b> P(attack|Darkrai) = 0.9 is not P(Darkrai|attack). Use Q32’s 70/30 priors.</p><a class="guide" href="./probability.html#q32">Full attack example →</a> · <a class="guide" href="./bayes.html#posterior">Positive tests →</a>
+      <article class="recipe" id="posterior" data-topic="bayes" data-questions="28 29">
+        <div class="recipe-top"><span class="topic">04 / Bayesian probability</span><span class="question">Q28–29</span></div>
+        <h2>Positive test: find the disease posterior</h2>
+        <p class="cue"><b>You see:</b> P(disease <em>given</em> A positive). Reuse the two joint probabilities from Q26–27.</p>
+        <ol class="steps"><li><b>Keep the disease-and-positive cases.</b><span class="calc">P(d,a) = 0.087<br>P(¬d,a) = 0.450</span></li><li><b>Add both groups to count all A positives.</b><span class="calc">P(a) = 0.087 + 0.450 = 0.537</span></li><li><b>Disease-and-positive ÷ all positives.</b><span class="calc">P(d|a) = 0.087/0.537<br>≈ 0.162011173 → truncate to 0.162</span></li></ol>
+        <div class="answer-box"><strong>For test B (Q29):</strong><span class="calc">P(d,b) = 0.1 × 0.7 = 0.070<br>P(¬d,b) = 0.9 × 0.5 = 0.450<br>P(d|b) = 0.070/(0.070 + 0.450)<br>≈ 0.134615385 → truncate to 0.134</span></div>
+        <p class="reuse"><b>Next problem:</b> calculate disease-and-positive and disease-absent-and-positive; divide the requested joint probability by their sum.<span class="calc">P(d|a) = P(d,a) / [P(d,a) + P(¬d,a)]</span></p><p class="trap"><b>Catch:</b> P(a|d) = 0.870 is not P(d|a). Once a positive result is given, the denominator is all positive cases.</p><a class="guide" href="./bayes.html#posterior">Full positive-test examples →</a>
       </article>
-      <article class="recipe" id="matching-pair" data-topic="matching" data-questions="30">
-        <div class="recipe-top"><span class="topic">05 / Matching types</span><span class="question">Q30</span></div>
+      <article class="recipe" id="matching-pair" data-topic="probability" data-questions="30">
+        <div class="recipe-top"><span class="topic">05 / Probability theory</span><span class="question">Q30</span></div>
         <h2>At least one pair: use the opposite</h2>
         <p class="cue"><b>You see:</b> 5 independent captures, 30 equally likely types. Find the chance that any type repeats.</p>
         <ol class="steps"><li><b>Count the types that avoid a repeat.</b><span class="calc">Capture 1: 30 choices; then 29, 28, 27, 26.</span></li><li><b>Multiply to get “all different.”</b><span class="calc">U₅ = (30/30)(29/30)(28/30)(27/30)(26/30)<br>= 2639/3750</span></li><li><b>Subtract from 1.</b><span class="calc">P(match) = 1 − 2639/3750<br>= 1111/3750 ≈ 0.296266667</span></li></ol>
         <div class="answer-box"><strong>Why the denominator stays 30:</strong> the next capture can still have any type. Only the number of types that avoid a repeat decreases.</div>
         <p class="reuse"><b>Next problem:</b> for m equally likely types and k independent draws, k ≤ m:<span class="calc">P(match) = 1 − ∏<sub>j=0</sub><sup>k−1</sup> (m − j)/m</span>For k &gt; m, a repeat is certain.</p><p class="trap"><b>Catch:</b> “at least two” includes triples and multiple pairs. It does not mean exactly one pair.</p><a class="guide" href="./probability.html#q30">Full matching-pair example →</a>
       </article>
-      <article class="recipe" id="matching-threshold" data-topic="matching" data-questions="31">
-        <div class="recipe-top"><span class="topic">06 / Matching types</span><span class="question">Q31</span></div>
+      <article class="recipe" id="matching-threshold" data-topic="probability" data-questions="31">
+        <div class="recipe-top"><span class="topic">06 / Probability theory</span><span class="question">Q31</span></div>
         <h2>First count above a threshold</h2>
         <p class="cue"><b>You see:</b> the smallest number of captures making a match more likely than not: P(match) &gt; 0.5.</p>
         <ol class="steps"><li><b>Keep a running all-different probability.</b><span class="calc">U₅ = 2639/3750 ≈ 0.703733333</span></li><li><b>Extend by the next unused-type fraction.</b><span class="calc">U₆ = U₅(25/30) ≈ 0.586444444<br>U₇ = U₆(24/30) ≈ 0.469155556</span></li><li><b>Check the match probability on both sides.</b><span class="calc">k = 6: 1 − U₆ ≈ 0.413555556 &lt; 0.5<br>k = 7: 1 − U₇ ≈ 0.530844444 &gt; 0.5</span></li></ol>
         <div class="answer-box"><strong>Minimum: 7 captures.</strong> Six fails the threshold; seven passes it.</div>
         <p class="reuse"><b>Next problem:</b> start U₁ = 1 and extend one draw at a time.<span class="calc">U<sub>k</sub> = U<sub>k−1</sub> × [m − (k − 1)]/m</span>Stop at the first k satisfying the exact &gt; or ≥ condition.</p><p class="trap"><b>Catch:</b> check using full precision, then report the integer k. A rounded 50% is not a threshold proof.</p><a class="guide" href="./probability.html#q31">Full threshold example →</a>
       </article>
+      <article class="recipe" id="opponent-inference" data-topic="probability" data-questions="32">
+        <div class="recipe-top"><span class="topic">07 / Probability theory</span><span class="question">Q32</span></div>
+        <h2>Observed attack: infer the opponent</h2>
+        <p class="cue"><b>You see:</b> P(Darkrai <em>given</em> an attack). Prior probabilities are 0.7 and 0.3; attack likelihoods are 0.9 and 0.08.</p>
+        <ol class="steps"><li><b>Prior × attack likelihood for each opponent.</b><span class="calc">Darkrai: 0.7 × 0.9 = 0.630<br>Scizor: 0.3 × 0.08 = 0.024</span></li><li><b>Add the contributions for all attack cases.</b><span class="calc">P(attack) = 0.630 + 0.024 = 0.654</span></li><li><b>Darkrai’s contribution ÷ all attack cases.</b><span class="calc">P(Darkrai|attack) = 0.630/0.654<br>= 105/109 ≈ 0.963302752</span></li></ol>
+        <div class="answer-box"><strong>Answer: 105/109, about 96.33%.</strong> This is the Q32 Probability Theory problem. It uses Bayes’ rule to reverse the given conditional.</div>
+        <p class="reuse"><b>Next problem:</b> multiply each opponent’s prior by its attack likelihood; add those products; divide the requested opponent’s product by that total.</p><p class="trap"><b>Catch:</b> P(attack|Darkrai) = 0.9 is not P(Darkrai|attack). Use the stated 70/30 priors; the 30-type setup in Q30–31 does not supply Q32’s priors.</p><a class="guide" href="./probability.html#q32">Full Probability Theory attack example →</a>
+      </article>
       <article class="recipe" id="hmm-paths" data-topic="hmm" data-questions="33 34 35 36">
-        <div class="recipe-top"><span class="topic">07 / Hidden Markov models</span><span class="question">Q33–36</span></div>
+        <div class="recipe-top"><span class="topic">08 / Hidden Markov models</span><span class="question">Q33–36</span></div>
         <h2>Check and score a hidden path</h2>
         <p class="cue"><b>You see:</b> observations a, c, a and candidate path S1 → S3 → S2.</p>
         <ol class="steps"><li><b>Check the start, every transition, and every emission.</b> A zero anywhere makes the path impossible. S3 cannot start (π = 0); S1 cannot emit c.</li><li><b>Write factors in time order.</b><span class="calc">start × emit a × move × emit c × move × emit a</span></li><li><b>Multiply the six factors for this path.</b><span class="calc">0.25 × 0.5 × 0.5 × 0.75 × 1 × 0.3<br>= 0.0140625</span></li></ol>
@@ -92,7 +100,7 @@
         <p class="reuse"><b>Next problem:</b> π(first state) × first emission, then transition × emission for each later time. For T observations: T emissions and T − 1 transitions.</p><p class="trap"><b>Catch:</b> read transitions from row → column. Match each emission to the observation at that same time.</p><a class="guide" href="./temporal.html#q34">Full path checks and tables →</a>
       </article>
       <article class="recipe" id="forward-viterbi" data-topic="hmm" data-questions="35 36 37">
-        <div class="recipe-top"><span class="topic">08 / Hidden Markov models</span><span class="question">Q35–37</span></div>
+        <div class="recipe-top"><span class="topic">09 / Hidden Markov models</span><span class="question">Q35–37</span></div>
         <h2>Forward = sum. Viterbi = best path.</h2>
         <p class="cue"><b>You see:</b> the two complete valid path scores for the same a, c, a observations.</p>
         <div class="table-wrap"><table><caption>All valid paths in this example</caption><thead><tr><th scope="col">Path</th><th scope="col">Joint score</th></tr></thead><tbody><tr><td>S1 → S2 → S1</td><td>0.0125</td></tr><tr><td>S1 → S3 → S2</td><td>0.0140625</td></tr></tbody></table></div>
@@ -102,7 +110,7 @@
         <p class="trap"><b>Catch:</b> Q36 requests the path, not its 0.0140625 score. Initialize trellis scores with π(state) × first emission; forward finishes by summing final-state scores.</p><a class="guide" href="./temporal.html#q35">Full sum / max examples →</a>
       </article>
       <article class="recipe" id="count-estimates" data-topic="naive" data-questions="38 39 40 41">
-        <div class="recipe-top"><span class="topic">09 / Naive Bayes</span><span class="question">Q38–41</span></div>
+        <div class="recipe-top"><span class="topic">10 / Naive Bayes</span><span class="question">Q38–41</span></div>
         <h2>Prior vs. conditional: choose the rows</h2>
         <p class="cue"><b>You see:</b> the seven-row weather table. S = storm; W = football win. The two storm rows are shaded.</p>
         <div class="table-wrap"><table><caption>Supplied weather data · 1 = true, 0 = false</caption><thead><tr><th scope="col">Row</th><th scope="col">T</th><th scope="col">H</th><th scope="col">P</th><th scope="col">W</th><th scope="col">S</th></tr></thead><tbody><tr><th scope="row">1</th><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td></tr><tr><th scope="row">2</th><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><th scope="row">3</th><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td></tr><tr class="storm"><th scope="row">4</th><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr class="storm"><th scope="row">5</th><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td></tr><tr><th scope="row">6</th><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr><th scope="row">7</th><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td></tr></tbody></table></div>
@@ -110,7 +118,7 @@
         <p class="reuse"><b>Next problem:</b> prior = class count / all rows. Conditional = matching rows inside class / class count.</p><p class="trap"><b>Catch:</b> 4/7 is a joint frequency. Once S=0 is given, the denominator is 5.</p><a class="guide" href="./naive-bayes.html#q40">Full count-and-filter example →</a>
       </article>
       <article class="recipe" id="naive-bayes" data-topic="naive" data-questions="42 43">
-        <div class="recipe-top"><span class="topic">10 / Naive Bayes</span><span class="question">Q42–43</span></div>
+        <div class="recipe-top"><span class="topic">11 / Naive Bayes</span><span class="question">Q42–43</span></div>
         <h2>Classification: multiply class scores</h2>
         <p class="cue"><b>You see:</b> predict S for T=1, H=1, P=0. Here P is the <em>pressure indicator</em>. Use the preceding table; Q43 excludes W.</p>
         <ol class="steps"><li><b>Count each requested feature separately within each class.</b><span class="calc">S=1: T=1 → 1/2; H=1 → 1/2; P=0 → 0/2<br>S=0: T=1 → 3/5; H=1 → 1/5; P=0 → 2/5</span></li><li><b>Multiply each class prior by its likelihoods.</b><span class="calc">score(1) = (2/7)(1/2)(1/2)(0/2) = 0<br>score(0) = (5/7)(3/5)(1/5)(2/5)<br>= 6/175 ≈ 0.034285714</span></li><li><b>Compare scores and return the winning label.</b><span class="calc">0.034285714 &gt; 0 → predict S=0</span></li></ol>
@@ -120,7 +128,7 @@
         <p class="trap"><b>Feature relevance (Q42):</b> W differs between the two classes (1/2 vs 4/5), so “no information” is too strong. <b>Choose option 2:</b> football may be irrelevant to weather and add noise; more observations alone do not imply overfitting.</p><a class="guide" href="./naive-bayes.html#q43">Full Naive Bayes example →</a>
       </article>
       <article class="recipe" id="entropy" data-topic="trees" data-questions="44 45 47 50">
-        <div class="recipe-top"><span class="topic">11 / Decision trees</span><span class="question">Q44</span></div>
+        <div class="recipe-top"><span class="topic">12 / Decision trees</span><span class="question">Q44</span></div>
         <h2>Entropy: how mixed is this group?</h2>
         <p class="cue"><b>You see:</b> 10 players: 5 NBA labels Y, 5 labels N. Find the target-label entropy.</p>
         <ol class="steps"><li><b>Turn label counts into proportions.</b><span class="calc">p(Y) = 5/10 = 0.5; p(N) = 0.5</span></li><li><b>For each label, calculate −p log₂(p), then add.</b><span class="calc">H = −0.5 log₂(0.5) − 0.5 log₂(0.5)<br>= −0.5(−1) − 0.5(−1) = 1.00 bit</span></li></ol>
@@ -128,7 +136,7 @@
         <p class="reuse"><b>Next problem:</b> divide by the size of the group you are measuring, then sum over <em>all</em> labels.<span class="calc">H = −Σ p<sub>i</sub> log₂(p<sub>i</sub>)</span>Three equally likely classes give log₂(3)≈1.585, so multiclass entropy can exceed 1.</p><p class="trap"><b>Catch:</b> zero-count labels contribute 0; do not evaluate log₂(0). Use log₂(p) = ln(p)/ln(2) if needed.</p><a class="guide" href="./decision-trees.html#q44">Full entropy example →</a>
       </article>
       <article class="recipe" id="remainder" data-topic="trees" data-questions="45">
-        <div class="recipe-top"><span class="topic">12 / Decision trees</span><span class="question">Q45</span></div>
+        <div class="recipe-top"><span class="topic">13 / Decision trees</span><span class="question">Q45</span></div>
         <h2>Remainder: average the child entropies</h2>
         <p class="cue"><b>You see:</b> split the 10 players by Strength. One child has 3 Y / 2 N; the other has 2 Y / 3 N.</p>
         <ol class="steps"><li><b>Find each child’s own class proportions.</b><span class="calc">Child 1: 3/5, 2/5<br>Child 0: 2/5, 3/5</span></li><li><b>Calculate each child entropy.</b><span class="calc">H₁ = −(3/5)log₂(3/5) − (2/5)log₂(2/5)<br>≈ 0.970950594<br>H₀ is the same (proportions swapped).</span></li><li><b>Weight by child size / parent size and add.</b><span class="calc">R = (5/10)H₁ + (5/10)H₀<br>≈ 0.970950594 → 0.97</span></li></ol>
@@ -136,7 +144,7 @@
         <p class="reuse"><b>Next problem:</b> split → count labels in each child → child entropy → weighted average.<span class="calc">R = Σ<sub>v</sub> (child sizeᵥ / parent size)H(childᵥ)</span></p><p class="trap"><b>Catch:</b> add weighted entropies, not raw entropies. Child weights must sum to 1.</p><a class="guide" href="./decision-trees.html#q45">Full remainder example →</a>
       </article>
       <article class="recipe" id="information-gain" data-topic="trees" data-questions="46 47 48">
-        <div class="recipe-top"><span class="topic">13 / Decision trees</span><span class="question">Q46–48</span></div>
+        <div class="recipe-top"><span class="topic">14 / Decision trees</span><span class="question">Q46–48</span></div>
         <h2>Information gain: before minus after</h2>
         <p class="cue"><b>You see:</b> split Z. Parent counts (red, green, blue) = (3,4,2); left = (1,2,2); right = (2,2,0).</p>
         <ol class="steps"><li><b>Calculate the parent entropy.</b><span class="calc">H(3/9, 4/9, 2/9) ≈ 1.530493</span></li><li><b>Calculate and weight the child entropies.</b><span class="calc">H(left) ≈ 1.521928; H(right) = 1<br>R(Z) = (5/9)(1.521928) + (4/9)(1)<br>≈ 1.289960</span></li><li><b>Subtract.</b><span class="calc">IG(Z) = 1.530493 − 1.289960<br>≈ 0.240533 → 0.24</span></li></ol>
@@ -145,7 +153,7 @@
         <p class="reuse"><b>Next problem:</b> calculate H(parent) − R for every candidate; choose the largest gain.</p><p class="trap"><b>Catch:</b> lowest remainder is enough only when candidates share the same parent entropy. X and Z have different parents.</p><a class="guide" href="./decision-trees.html#q47">Full gain and comparison examples →</a>
       </article>
       <article class="recipe" id="remove-classes" data-topic="trees" data-questions="49 50">
-        <div class="recipe-top"><span class="topic">14 / Decision trees</span><span class="question">Q49–50</span></div>
+        <div class="recipe-top"><span class="topic">15 / Decision trees</span><span class="question">Q49–50</span></div>
         <h2>Remove a class? Recount everything.</h2>
         <p class="cue"><b>You see:</b> remove all red squares from Z before calculating its remainder.</p>
         <ol class="steps"><li><b>Remove red from parent and both children.</b><span class="calc">Parent: 4 green + 2 blue → size 6<br>Left: 2 green + 2 blue → size 4<br>Right: 2 green + 0 blue → size 2</span></li><li><b>Recalculate child entropies.</b><span class="calc">Left is 50/50 → H=1<br>Right is pure → H=0</span></li><li><b>Use the new weights.</b><span class="calc">R = (4/6)(1) + (2/6)(0)<br>= 2/3 ≈ 0.67</span></li></ol>
@@ -155,7 +163,7 @@
     </div>
     <section class="precision" aria-labelledby="precision-heading">
       <p class="eyebrow">Before you write the final answer</p><h2 id="precision-heading">The precision rules are different.</h2>
-      <div class="table-wrap"><table><thead><tr><th scope="col">Questions</th><th scope="col">What to do</th><th scope="col">Example</th></tr></thead><tbody><tr><th scope="row">Q19–25</th><td>Truncate to 3 decimal places; Q25 has the intermediate-exp ambiguity described above.</td><td>Sigmoid → 0.997 or 0.998, depending on convention.</td></tr><tr><th scope="row">Q26–29</th><td>Keep working precision; truncate the final value to 3 decimal places.</td><td>0.134615… → <b>0.134</b></td></tr><tr><th scope="row">Q30–37</th><td>No decimal rule supplied for the probability / HMM calculations. Keep exact fractions or full precision. Q31 is an integer.</td><td>P(a,c,a) = <b>0.0265625</b>; minimum captures = <b>7</b>.</td></tr><tr><th scope="row">Q38–43</th><td>Q38–41: simplest fractions. Q43: joint scores to 3 significant digits and an integer class label.</td><td>6/175 = 0.034285… → <b>0.0343</b></td></tr><tr><th scope="row">Q44–50</th><td>Keep working precision; numerical entropy / remainder / gain choices are reported to 2 decimal places.</td><td>0.666666… → <b>0.67</b></td></tr></tbody></table></div>
+      <div class="table-wrap"><table><thead><tr><th scope="col">Questions</th><th scope="col">What to do</th><th scope="col">Example</th></tr></thead><tbody><tr><th scope="row">Q19–25</th><td>Truncate to 3 decimal places; Q25 has the intermediate-exp ambiguity described above.</td><td>Sigmoid → 0.997 or 0.998, depending on convention.</td></tr><tr><th scope="row">Q26–29</th><td>Keep working precision; truncate the final value to 3 decimal places.</td><td>0.134615… → <b>0.134</b></td></tr><tr><th scope="row">Q30–32</th><td>Probability Theory: keep exact fractions or full precision. Q31 is an integer.</td><td>P(Darkrai|attack) = <b>105/109</b>; minimum captures = <b>7</b>.</td></tr><tr><th scope="row">Q33–37</th><td>HMMs: keep full working precision; no three-decimal instruction is supplied.</td><td>P(a,c,a) = <b>0.0265625</b>.</td></tr><tr><th scope="row">Q38–43</th><td>Q38–41: simplest fractions. Q43: joint scores to 3 significant digits and an integer class label.</td><td>6/175 = 0.034285… → <b>0.0343</b></td></tr><tr><th scope="row">Q44–50</th><td>Keep working precision; numerical entropy / remainder / gain choices are reported to 2 decimal places.</td><td>0.666666… → <b>0.67</b></td></tr></tbody></table></div>
       <p><b>Decimal places</b> count positions after the decimal point. <b>Significant digits</b> start at the first nonzero digit. Truncation discards the rest; rounding checks the next digit.</p>
     </section>
   </main>
@@ -168,7 +176,7 @@
   const buttons=[...document.querySelectorAll('[data-topic]')].filter(el=>el.tagName==='BUTTON');
   const search=document.getElementById('search');
   let topic='all';
-  const labels={all:'All topics',neural:'Neural networks',bayes:'Bayesian probability',matching:'Matching types',hmm:'HMMs',naive:'Naive Bayes',trees:'Decision trees'};
+  const labels={all:'All topics',neural:'Neural networks',bayes:'Bayesian probability · Q26–29',probability:'Probability theory · Q30–32',hmm:'HMMs',naive:'Naive Bayes',trees:'Decision trees'};
   const words=text=>text.toLocaleLowerCase().replace(/\bq\s*(\d+)\b/g,'$1').trim().split(/\s+/).filter(Boolean);
   function filter(){
     const query=words(search.value);let count=0;
